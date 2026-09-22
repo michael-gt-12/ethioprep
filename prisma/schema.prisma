@@ -57,3 +57,49 @@ model Topic {
 
   @@index([subjectId])
 }
+
+model Question {
+  id            String    @id @default(uuid())
+  topicId       String
+  year          Int       // EUEE exam year e.g. 2019, 2020, 2021, 2022, 2023
+  stem          String    // The question text
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  correctOption String    // 'a' | 'b' | 'c' | 'd'
+  explanation   String    // Detailed explanation of answer
+  imageUrl      String?   // Cloudinary diagram/chart URL
+  difficulty    String    @default("medium") // 'easy' | 'medium' | 'hard'
+  isActive      Boolean   @default(true)
+  createdBy     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  topic         Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  author        User?     @relation("CreatedQuestions", fields: [createdBy], references: [id], onDelete: SetNull)
+  attempts      Attempt[]
+
+  @@index([topicId])
+  @@index([difficulty])
+  @@index([year])
+}
+
+model Attempt {
+  id               String   @id @default(uuid())
+  userId           String
+  questionId       String
+  sessionId        String   // Groups questions from the same quiz session
+  selectedOption   String   // 'a' | 'b' | 'c' | 'd'
+  isCorrect        Boolean
+  timeSpentSeconds Int      @default(0)
+  attemptedAt      DateTime @default(now())
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question         Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([questionId])
+  @@index([sessionId])
+  @@index([userId, attemptedAt])
+}
