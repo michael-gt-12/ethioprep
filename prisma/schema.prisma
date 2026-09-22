@@ -28,3 +28,32 @@ model User {
 
   @@index([email])
 }
+
+model Subject {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  nameAm      String?
+  stream      String   @default("both") // 'science' | 'social' | 'both'
+  description String?
+  iconUrl     String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  topics      Topic[]
+
+  @@index([stream])
+}
+
+model Topic {
+  id            String     @id @default(uuid())
+  subjectId     String
+  name          String
+  description   String?
+  questionCount Int        @default(0)
+  createdAt     DateTime   @default(now())
+
+  subject       Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  questions     Question[]
+
+  @@index([subjectId])
+}
