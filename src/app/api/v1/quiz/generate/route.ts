@@ -3,6 +3,8 @@ import { QuestionService } from "@/lib/services/question.service";
 import { generateQuizSchema } from "@/lib/validations/quiz.schema";
 import crypto from "crypto";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);

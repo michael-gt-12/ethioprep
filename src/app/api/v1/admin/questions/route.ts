@@ -4,6 +4,8 @@ import { authOptions } from "@/lib/auth";
 import { QuestionService } from "@/lib/services/question.service";
 import { createQuestionSchema } from "@/lib/validations/question.schema";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
