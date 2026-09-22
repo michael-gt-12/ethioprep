@@ -1,0 +1,30 @@
+// Prisma schema for EthioPrep - Ethiopian University Entrance Exam (EUEE) Preparation Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  passwordHash  String?
+  role          String    @default("student") // 'student' | 'teacher' | 'admin'
+  stream        String?   @default("science") // 'science' | 'social' | 'undecided'
+  school        String?
+  grade         Int?      @default(12)
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  attempts      Attempt[]
+  questions     Question[] @relation("CreatedQuestions")
+
+  @@index([email])
+}
